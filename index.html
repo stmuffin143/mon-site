@@ -1,1 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Mime - Virgile Chorlet</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #071c3d;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+}
+
+/* ACCUEIL */
+
+#site {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+#cover {
+    width: 100%;
+    max-width: 1400px;
+    position: relative;
+}
+
+#cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ZONES CLIQUABLES DU MENU */
+
+.hotspot {
+    position: absolute;
+    left: 75%;
+    width: 25%;
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+    z-index: 2;
+}
+
+#mime {
+    top: 3%;
+    height: 16%;
+}
+
+#quisuisje {
+    top: 19%;
+    height: 17%;
+}
+
+#stages {
+    top: 36%;
+    height: 17%;
+}
+
+#scene {
+    top: 53%;
+    height: 16%;
+}
+
+#portfolio {
+    top: 69%;
+    height: 16%;
+}
+
+#contacts {
+    top: 85%;
+    height: 15%;
+}
+
+.hotspot:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+/* MENU MOBILE */
+
+#mobile-menu {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px 5px;
+}
+
+#mobile-menu a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    padding: 17px;
+    margin: 8px 0;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px;
+    text-align: center;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* PAGES INTÉRIEURES */
+
+#content-page {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+#content-image {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 85px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* BOUTON RETOUR ACCUEIL */
+
+.home-button {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    padding: 11px 16px;
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 30px;
+    background: rgba(7,28,61,0.85);
+
+    transition: background 0.3s;
+}
+
+.home-button:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.home-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* RÉSEAUX SOCIAUX */
+
+.social-links {
+    position: fixed;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.social-links a {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background: rgba(7,28,61,0.85);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+
+    transition: all 0.3s;
+}
+
+.social-links a:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.1);
+}
+
+.social-links svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* ADAPTATION TÉLÉPHONE */
+
+@media screen and (max-width: 700px) {
+
+    #site {
+        justify-content: flex-start;
+        padding: 0;
+    }
+
+    #cover {
+        width: 100%;
+    }
+
+    #cover img {
+        width: 100%;
+        height: auto;
+    }
+
+    .hotspot {
+        display: none;
+    }
+
+    #mobile-menu {
+        display: block;
+    }
+
+    #content-page {
+        justify-content: flex-start;
+        padding: 10px;
+    }
+
+    #content-image {
+        width: 100%;
+        height: auto;
+        max-height: none;
+    }
+
+    .home-button {
+        bottom: 12px;
+        left: 10px;
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+
+    .social-links {
+        right: 8px;
+        gap: 14px;
+    }
+
+    .social-links a {
+        width: 36px;
+        height: 36px;
+    }
+
+    .social-links svg {
+        width: 19px;
+        height: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE D'ACCUEIL -->
+
+<div id="site">
+
+    <div id="cover">
+
+        <img src="page1.jpg"
+             alt="Accueil - Virgile Chorlet">
+
+        <a href="index.html?page=2"
+           class="hotspot" id="mime"
+           aria-label="Le Mime"></a>
+
+        <a href="index.html?page=2"
+           class="hotspot" id="quisuisje"
+           aria-label="Qui suis-je"></a>
+
+        <a href="index.html?page=2"
+           class="hotspot" id="stages"
+           aria-label="Stages et ateliers"></a>
+
+        <a href="index.html?page=2"
+           class="hotspot" id="scene"
+           aria-label="La scène"></a>
+
+        <a href="index.html?page=3"
+           class="hotspot" id="portfolio"
+           aria-label="Portfolio"></a>
+
+        <a href="index.html?page=4"
+           class="hotspot" id="contacts"
+           aria-label="Contacts"></a>
+
+    </div>
+
+    <!-- MENU POUR TÉLÉPHONE -->
+
+    <nav id="mobile-menu">
+
+        <a href="index.html?page=2">LE MIME</a>
+
+        <a href="index.html?page=2">QUI SUIS-JE ?</a>
+
+        <a href="index.html?page=2">STAGES / ATELIERS</a>
+
+        <a href="index.html?page=2">LA SCÈNE</a>
+
+        <a href="index.html?page=3">PORTFOLIO</a>
+
+        <a href="index.html?page=4">CONTACTS</a>
+
+    </nav>
+
+</div>
+
+
+<!-- PAGES 2, 3 ET 4 -->
+
+<div id="content-page">
+
+    <img id="content-image"
+         src=""
+         alt="Contenu du site">
+
+</div>
+
+
+<!-- BOUTON RETOUR ACCUEIL -->
+
+<a href="index.html"
+   class="home-button"
+   id="home-button"
+   aria-label="Retour à l'accueil">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5 9.5V21h14V9.5"/>
+        <path d="M9 21v-7h6v7"/>
+
+    </svg>
+
+    ACCUEIL
+
+</a>
+
+
+<!-- LOGOS FACEBOOK ET INSTAGRAM -->
+
+<div class="social-links">
+    <!-- INSTAGRAM -->
+
+    <a href="https://www.instagram.com/nanocharlot/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Instagram">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+
+            <circle cx="12" cy="12" r="4"/>
+
+            <circle cx="17.5" cy="6.5" r="1"
+                    fill="currentColor"
+                    stroke="none"/>
+
+        </svg>
+
+    </a>
+
+</div>
+
+
+<!-- SCRIPT DE NAVIGATION -->
+
+<script>
+
+const params = new URLSearchParams(
+    window.location.search
+);
+
+const page = params.get("page");
+
+const accueil = document.getElementById("site");
+
+const contenu = document.getElementById("content-page");
+
+const image = document.getElementById("content-image");
+
+const boutonAccueil = document.getElementById("home-button");
+
+
+if (["2", "3", "4"].includes(page)) {
+
+    accueil.style.display = "none";
+
+    contenu.style.display = "flex";
+
+    boutonAccueil.style.display = "flex";
+
+    image.src = "page" + page + ".jpg";
+
+    image.alt = "Page " + page;
+
+} else {
+
+    accueil.style.display = "flex";
+
+    contenu.style.display = "none";
+
+    boutonAccueil.style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
